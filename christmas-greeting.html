@@ -332,7 +332,7 @@ const CAROLS = "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2L
    ========================================================= */
 const CONFIG = {
   to:        "Dear Friends",               // who the letter is for
-  from:      "Kulani",                           // sender name, e.g. "Saumya". Leave "" for no name
+  from:      "",                           // sender name, e.g. "Nimali". Leave "" for no name
   envLines:  ["TO {TO}", "MERRY CHRISTMAS 2026", "{FROM}"],  // red address on the envelope front
   greet1:    "Wishing you a",
   greet2:    "MERRY CHRISTMAS",            // thin capitals
@@ -345,7 +345,7 @@ const CONFIG = {
   ],
   music:     ""                            // "" plays the built-in song (Carol of the Bells). Or put an mp3 in the same folder, e.g. "song.mp3"
 };
-/* Personal links: add ?to=Nimali&from=Saumya to the address to change the names without editing. */
+/* Personal links: add ?to=NAME&from=NAME to the address to change the names without editing. */
 { const q = new URLSearchParams(location.search), g = k => (q.get(k) || '').trim().slice(0, 32);
   if (g('to')) CONFIG.to = /^(dear|dearest|my) /i.test(g('to')) ? g('to') : 'Dear ' + g('to');
   if (g('from')) CONFIG.from = g('from');
@@ -357,7 +357,7 @@ const $ = id => document.getElementById(id);
 document.querySelectorAll('[data-k]').forEach(el => { const v = CONFIG[el.dataset.k]; if (v) el.textContent = v; });
 
 document.title = 'Merry Christmas' + (CONFIG.from ? ' from ' + CONFIG.from : '');
-if (!CONFIG.from) document.querySelector('.lsign').textContent = 'With all our love';
+if (!CONFIG.from) document.querySelector('.lsign').textContent = 'With all my love';
 if (!CONFIG.from) document.querySelectorAll('[data-k=from]').forEach(e => e.remove());
 $('lTo').textContent = CONFIG.to + ',';
 CONFIG.letter.forEach(t => { const p = document.createElement('p'); p.textContent = t; $('lBody').append(p); });
